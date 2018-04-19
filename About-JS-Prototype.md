@@ -19,17 +19,34 @@ var obj  = {} // => same as var 'obj = new Object();' Object is also a native fu
 
 ## 2. Two things happen when function is defined
 
-#### 1. Grant constructor qualification to the function
+#### 1. Grant `constructor qualification` to the function
 
 When granted for constructor qualification, you can make Object by `new` keyword. That's why only functions can use `new` keyword not Object.
 
-#### 2. Generating & Connecting Prototype Object of the function
+#### 2. Generating & Connecting `Prototype Object` of the function
 
+When you define a function, not only the function, but also a `Prototype Object` of the function is generated. 
 
+And `Prototype Object` has two properties, `constructor` and `__proto__`. `constructor` refers to the original function and `__proto__` is `Prototype Link` which refers to the parent function's Prototype Object.
 
+```
+function  Post() {}; // => Define a function, then Post's Prototype Object will be generated.
 
+Post.prototype; // you can access to the Prototype Object by .prototype property. 
+var post1 = new Post(); // Generating Object.
+console.log(post1.title); // => undefined
+Post.prototype.title = "This is Prototype."; // set the 'title' property to the Post's Prototype Object.
+console.log(post1.title); // => "This is Prototype"
+```
 
+But How!? `post1` Object doesn't have a title property. By `__proto__` property.
 
+Every Object in JS has `__proto__` property which refers to the parent function's Prototype Object.
+
+Since `post1.__proto__` refers to Post's Prototype Object, when cannot find 'title' property in post1 object, it search
+es for parent's prototype.
+
+This is called `Prototype Chain`.
 
 
 --------------
