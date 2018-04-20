@@ -8,7 +8,7 @@ But How? JS doesn't have class! By `Prototype`.
 
 Before understanding Prototype, you must know a few fundamental things about JS Object.
 
-## 1. Every JS Object is from functions
+## 1. Every JS Object is made by functions
 
 ```
 function Post() {} // => function
